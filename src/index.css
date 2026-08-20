@@ -1,0 +1,184 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer utilities {
+  .glassmorphism {
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    background-color: rgba(255, 255, 255, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.08);
+  }
+
+  .dark .glassmorphism {
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    background-color: rgba(9, 9, 11, 0.35);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+  }
+
+  .glassmorphism-card {
+    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(16px);
+    background-color: rgba(255, 255, 255, 0.18);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    box-shadow: 0 10px 40px 0 rgba(31, 38, 135, 0.1);
+  }
+
+  .dark .glassmorphism-card {
+    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(16px);
+    background-color: rgba(18, 18, 24, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 10px 40px 0 rgba(0, 0, 0, 0.4);
+  }
+
+  .text-glow {
+    text-shadow: 0 0 10px rgba(34, 197, 94, 0.5);
+  }
+
+  .btn-glow {
+    box-shadow: 0 0 15px rgba(22, 163, 74, 0.4);
+  }
+
+  .btn-glow:hover {
+    box-shadow: 0 0 25px rgba(34, 197, 94, 0.7);
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+  scrollbar-width: thin;
+  scrollbar-color: #16a34a #14532d;
+}
+
+html.dark {
+  scrollbar-color: #27272a #09090b;
+}
+
+body {
+  margin: 0;
+  font-family: 'Outfit', 'Inter', sans-serif;
+  overflow-x: hidden;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #14532d;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #16a34a;
+  border-radius: 5px;
+  border: 2px solid #14532d;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #86efac;
+}
+
+.dark ::-webkit-scrollbar-track {
+  background: #09090b;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: #27272a;
+  border: 2px solid #09090b;
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: #3f3f46;
+}
+
+/* Ripple Click Effect Styling */
+.ripple {
+  position: absolute;
+  background: rgba(255, 255, 255, 0.6);
+  border-radius: 50%;
+  transform: scale(0);
+  animation: ripple-animation 0.6s linear;
+  pointer-events: none;
+}
+
+@keyframes ripple-animation {
+  to {
+    transform: scale(4);
+    opacity: 0;
+  }
+}
+
+/* Custom leaf falling animation particles background */
+.particle-leaf {
+  position: absolute;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Custom typing cursor */
+.typing-cursor::after {
+  content: '|';
+  animation: blink 1s step-end infinite;
+}
+
+@keyframes blink {
+
+  from,
+  to {
+    color: transparent
+  }
+
+  50% {
+    color: currentColor
+  }
+}
+
+/* Light mode high-contrast text accessibility overrides (disabled inside dark sections/containers) */
+html:not(.dark) .text-zinc-900:not(.dark *, .bg-farm-dark *, .bg-zinc-950 *, .bg-zinc-900 *, .bg-zinc-800 *, .bg-black *, .bg-emerald-800 *, .bg-emerald-900 *, :hover) {
+  color: #000000 !important;
+}
+
+html:not(.dark) .text-zinc-850:not(.dark *, .bg-farm-dark *, .bg-zinc-950 *, .bg-zinc-900 *, .bg-zinc-800 *, .bg-black *, .bg-emerald-800 *, .bg-emerald-900 *, :hover) {
+  color: #111111 !important;
+}
+
+html:not(.dark) .text-zinc-800:not(.dark *, .bg-farm-dark *, .bg-zinc-950 *, .bg-zinc-900 *, .bg-zinc-800 *, .bg-black *, .bg-emerald-800 *, .bg-emerald-900 *, :hover) {
+  color: #111111 !important;
+}
+
+html:not(.dark) .text-zinc-700:not(.dark *, .bg-farm-dark *, .bg-zinc-950 *, .bg-zinc-900 *, .bg-zinc-800 *, .bg-black *, .bg-emerald-800 *, .bg-emerald-900 *, :hover) {
+  color: #111111 !important;
+}
+
+html:not(.dark) .text-zinc-600:not(.dark *, .bg-farm-dark *, .bg-zinc-950 *, .bg-zinc-900 *, .bg-zinc-800 *, .bg-black *, .bg-emerald-800 *, .bg-emerald-900 *, :hover) {
+  color: #222222 !important;
+}
+
+html:not(.dark) .text-zinc-500:not(.dark *, .bg-farm-dark *, .bg-zinc-950 *, .bg-zinc-900 *, .bg-zinc-800 *, .bg-black *, .bg-emerald-800 *, .bg-emerald-900 *, :hover) {
+  color: #222222 !important;
+}
+
+html:not(.dark) .text-zinc-400:not(.dark *, .bg-farm-dark *, .bg-zinc-950 *, .bg-zinc-900 *, .bg-zinc-800 *, .bg-black *, .bg-emerald-800 *, .bg-emerald-900 *, :hover) {
+  color: #333333 !important;
+}
+
+html:not(.dark) .text-zinc-300:not(.dark *, .bg-farm-dark *, .bg-zinc-950 *, .bg-zinc-900 *, .bg-zinc-800 *, .bg-black *, .bg-emerald-800 *, .bg-emerald-900 *, :hover) {
+  color: #444444 !important;
+}
+
+/* Overrides for inputs, select elements and general placeholders for light mode accessibility */
+html:not(.dark) input::placeholder,
+html:not(.dark) textarea::placeholder,
+html:not(.dark) select::placeholder,
+html:not(.dark) ::placeholder {
+  color: #444444 !important;
+  opacity: 1 !important;
+}
