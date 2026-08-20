@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import AOS from 'aos';
 import 'aos/dist/aos.css';
+import { Analytics } from '@vercel/analytics/react';
 
 // Context Providers
 import { LanguageProvider } from './context/LanguageContext';
@@ -76,6 +77,7 @@ const App = () => {
     <SettingsProvider>
       <LanguageProvider>
         <AppContent />
+        <Analytics />
       </LanguageProvider>
     </SettingsProvider>
   );
